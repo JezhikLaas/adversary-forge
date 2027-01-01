@@ -42,6 +42,14 @@ export class Pipeline {
     const data = JSON.parse(await readFile(manifest, "utf8"));
     data.relationships.systems[0].compatibility = { minimum: version, verified: version };
     await writeFile(manifest, `${JSON.stringify(data, null, 2)}\n`);
+    await Pipeline.#rewrite("hosting.json", /(?<=Daggerheart (?:ab )?)\d+\.\d+\.\d+/g, version);
+    await Pipeline.#rewrite("README.md", /(?<=Foundryborne\/daggerheart\) )\d+\.\d+\.\d+/g, version);
+  }
+
+  /** Keeps the published version requirement in step with module.json. */
+  static async #rewrite(file, pattern, version) {
+    const path = join(ROOT, file);
+    await writeFile(path, (await readFile(path, "utf8")).replace(pattern, version));
   }
 
   static #print(report) {

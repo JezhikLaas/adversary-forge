@@ -1,10 +1,15 @@
 # CLAUDE.md – adversary-forge
 
-Private tool of the maintainer (not published): turns text descriptions of Daggerheart adversaries and
+Published module of the maintainer (MIT, listed on the Domla module page): turns text descriptions of Daggerheart adversaries and
 environments into packages with automation for Foundry v14. Concept: project doc `adversary-forge/KONZEPT.md`.
 Conventions as in `daggerheart-currency` and `bazaar-and-barter`: vanilla ES modules, no build step, no
 dependencies, ApplicationV2 + DialogV2, i18n en+de under `ADVERSARY_FORGE.*`, classes `domla` + `adversary-forge`,
 theme colours only from `styles/domla.css`, code and comments in English, discussion in German.
+
+## Publishing
+- The repository is public: creature files are visible to everyone.
+- `hosting.json` (de/en) feeds the module page and is attached to each release. Announcements only for new modules and
+  major versions; never change an announcement id. Checked by `.github/hosting-check.jq`.
 
 ## Turning a description into library content
 

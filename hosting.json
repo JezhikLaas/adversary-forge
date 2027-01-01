@@ -1,0 +1,29 @@
+{
+  "id": "adversary-forge",
+  "summary": {
+    "de": "Eigene Daggerheart-Gegner und -Umgebungen mit Automatik: als Dateien pflegen, bauen und in deine Welt importieren.",
+    "en": "Your own Daggerheart adversaries and environments with automation: keep them as files, build them and import them into your world."
+  },
+  "requirements": {
+    "de": "Foundry 14; Daggerheart ab 2.15.0",
+    "en": "Foundry 14; Daggerheart 2.15.0 or later"
+  },
+  "note": {
+    "de": "Das Modul bringt keine fertigen Gegner mit. Deine Pakete baust du auf deinem Rechner mit dem Projekt von GitHub (Node ab 20 und git).",
+    "en": "The module ships no ready-made creatures. You build your packages on your own computer with the project from GitHub (Node 20 or newer and git)."
+  },
+  "announcements": [
+    {
+      "id": "adversary-forge-0.1.0",
+      "date": "2027-01-01",
+      "title": {
+        "de": "Neu: Adversary Forge",
+        "en": "New: Adversary Forge"
+      },
+      "text": {
+        "de": "Gegner mit eigenen Fähigkeiten, die mitspielen: festhalten und zerren, Countdowns drehen, teleportieren, Reaktionswürfe anfordern.",
+        "en": "Adversaries whose features play along: hold and drag, advance countdowns, teleport, request reaction rolls."
+      }
+    }
+  ]
+}
