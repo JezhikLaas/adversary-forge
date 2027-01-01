@@ -27,6 +27,9 @@ export class SpecCompiler {
   compile() {
     const spec = this.#spec;
     this.#check(/^[a-z0-9-]+$/.test(spec.package ?? ""), "package: a lowercase slug is required");
+    for (const marker of spec.markers ?? []) {
+      this.#check(marker.id && marker.label && marker.hint, `markers.json: "${marker.id ?? "?"}" needs id, label and hint`);
+    }
     const adversaries = (spec.adversaries ?? []).map(a => this.#adversary(a));
     const environments = (spec.environments ?? []).map(e => this.#environment(e));
     this.#check(adversaries.length + environments.length > 0, "the spec has no adversaries or environments");

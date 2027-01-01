@@ -1,10 +1,4 @@
 [
-  {
-    "id": "well",
-    "label": "Brunnen"
-  },
-  {
-    "id": "mist",
-    "label": "Nebelrand"
-  }
+  { "id": "water", "label": "Wasserstelle", "hint": "Wasser, an dem Kreaturen trinken oder lauern" },
+  { "id": "dragTarget", "label": "Verschleppziel", "hint": "Wohin Opfer gezerrt werden" }
 ]

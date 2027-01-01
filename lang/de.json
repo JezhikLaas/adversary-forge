@@ -6,7 +6,7 @@
       "importHint": "Wähle eine Datei aus dem Ordner dist.",
       "markers": "Marker in dieser Szene",
       "markersHint": "Jeden Marker einmal je Szene per Klick auf die Karte setzen.",
-      "noMarkers": "Kein importierter Akteur braucht einen Marker.",
+      "noMarkers": "Keine Kreatur in dieser Szene braucht einen Marker. Ziehe die Kreaturen zuerst auf die Karte.",
       "place": "Setzen",
       "placed": "gesetzt",
       "notPlaced": "fehlt"

@@ -32,9 +32,9 @@ export class BlockRunner {
       }
       if (block.type === "near" && token) {
         const marker = Markers.get(block.marker);
-        if (!marker) ui.notifications.warn(t("Notify.markerMissing", { marker: block.marker }));
+        if (!marker) ui.notifications.warn(t("Notify.markerMissing", { marker: Markers.label(block.marker) }));
         else if (Tokens.distance(token, marker) > DaggerheartAdapter.rangeDistance(block.range)) {
-          ui.notifications.warn(t("Notify.tooFar", { marker: Markers.known().get(block.marker) ?? block.marker }));
+          ui.notifications.warn(t("Notify.tooFar", { marker: Markers.label(block.marker) }));
         }
       }
     }
@@ -179,7 +179,7 @@ export class BlockRunner {
       if (marker) {
         await Tokens.pullToward(source, marker, data.distance);
         await Tokens.pullToward(victim, marker, data.distance);
-      } else ui.notifications.warn(t("Notify.markerMissing", { marker: data.marker }));
+      } else ui.notifications.warn(t("Notify.markerMissing", { marker: Markers.label(data.marker) }));
       const roll = await new Roll(data.damage).evaluate();
       await roll.toMessage({ speaker: ChatMessage.implementation.getSpeaker({ token: source }) });
       await DaggerheartAdapter.damage(victim.actor, roll.total, data.damageType);

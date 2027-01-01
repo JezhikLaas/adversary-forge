@@ -14,7 +14,8 @@ theme colours only from `styles/domla.css`, code and comments in English, discus
 ## Turning a description into library content
 
 1. Read `docs/SPEC.md`.
-2. Write `adversaries/<key>.json` or `environments/<key>.json` (new markers go into `markers.json`). Keep the
+2. Write `adversaries/<key>.json` or `environments/<key>.json` (reuse a marker from `markers.json` if it means the
+   same spot, see `docs/SPEC.md`). Keep the
    maintainer's wording in `text`; never invent stats. Ask if a required value is missing.
 3. For every part of a feature choose, in this order: native action, existing block, `manual` entry.
    Suggest a new block only if it would serve more than one creature.

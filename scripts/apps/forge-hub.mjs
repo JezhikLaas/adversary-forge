@@ -24,9 +24,22 @@ export class ForgeHub extends HandlebarsApplicationMixin(ApplicationV2) {
 
   async _prepareContext() {
     return {
-      markers: [...Markers.known()].map(([id, label]) => ({ id, label, placed: Markers.get(id) !== null })),
+      markers: Markers.needed().map(marker => ({ ...marker, placed: Markers.get(marker.id) !== null })),
       hasScene: Boolean(canvas.scene)
     };
+  }
+
+  #hooks = [];
+
+  /** The list follows the tokens of the viewed scene. */
+  _onFirstRender(context, options) {
+    super._onFirstRender(context, options);
+    this.#hooks = ["createToken", "deleteToken", "canvasReady"].map(name => [name, Hooks.on(name, () => this.render())]);
+  }
+
+  _onClose(options) {
+    super._onClose(options);
+    for (const [name, id] of this.#hooks) Hooks.off(name, id);
   }
 
   _onRender(context, options) {

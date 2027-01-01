@@ -7,6 +7,7 @@ import { Blocks } from "../scripts/logic/blocks.mjs";
 import { ForgePackage } from "../scripts/logic/package.mjs";
 import { SpecCompiler } from "../forge/spec-compiler.mjs";
 import { Library } from "../forge/library.mjs";
+import { MarkerUsage } from "../scripts/logic/marker-usage.mjs";
 import { fileURLToPath } from "node:url";
 
 const read = async file => JSON.parse(await readFile(new URL(`../${file}`, import.meta.url), "utf8"));
@@ -63,4 +64,12 @@ test("the whole library compiles and splits into one file per actor plus all.jso
   const files = Library.split(pack, "1.2.3");
   assert.equal(files.size, pack.actors.length + 1);
   assert.equal(files.get("all.json").system.version, "1.2.3");
+});
+
+test("a shared marker is listed once with every user", () => {
+  const markers = [{ id: "water", label: "Wasserstelle", hint: "h" }];
+  const creature = name => ({ name, markers, features: [{ name: "Trinken", blocks: [{ type: "near", marker: "water", note: "Brunnen" }] }] });
+  const [marker, ...rest] = MarkerUsage.collect([creature("A"), creature("B")]);
+  assert.equal(rest.length, 0);
+  assert.deepEqual(marker.users.map(u => u.creature), ["A", "B"]);
 });

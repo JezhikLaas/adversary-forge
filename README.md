@@ -29,7 +29,7 @@ This module has been developed with the help of Claude Code.
 - **Native where possible** – attacks, costs and healing stay ordinary system actions.
 - **Automation blocks** – holding and dragging a target, countdowns, temporary modifiers and conditions,
   teleporting, reaction rolls, Fear surcharges, distance checks and reminders.
-- **Scene markers** – named points on the map, such as a well, that features refer to.
+- **Scene markers** – reusable places on the map, such as a water spot, with a list of who needs them.
 - **Safe re-import** – rebuilt creatures replace the imported ones after asking.
 - **English and German** interface.
 
@@ -51,7 +51,7 @@ are created in the folder **Adversary Forge**. Replacing an actor discards chang
 Then prepare the scene:
 
 - Drag the actor onto the map.
-- Place every marker once per scene in the same window.
+- Place the markers in the same window. It lists those the creatures on the map need, and which feature uses each.
 - Create the countdowns the creature mentions; the name must contain the word used in its feature.
 
 ## At the table

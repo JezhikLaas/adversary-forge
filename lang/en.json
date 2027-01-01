@@ -6,7 +6,7 @@
       "importHint": "Choose a file from the dist folder.",
       "markers": "Markers in this scene",
       "markersHint": "Place each marker once per scene by clicking on the map.",
-      "noMarkers": "No imported actor needs a marker.",
+      "noMarkers": "No creature in this scene needs a marker. Drag the creatures onto the map first.",
       "place": "Place",
       "placed": "placed",
       "notPlaced": "missing"

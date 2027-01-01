@@ -1,4 +1,5 @@
 import { MARKERS_FLAG, MODULE_ID } from "../constants.mjs";
+import { MarkerUsage } from "../logic/marker-usage.mjs";
 
 /** Named points of a scene, such as a well. Stored as a scene flag. */
 export class Markers {
@@ -33,12 +34,25 @@ export class Markers {
     });
   }
 
-  /** @returns {Map<string, string>} marker id -> label, from all imported actors. */
-  static known() {
-    const markers = new Map();
+  /** @returns {string} the name of a marker as the imported actors know it. */
+  static label(id) {
     for (const actor of game.actors) {
-      for (const marker of actor.getFlag(MODULE_ID, MARKERS_FLAG) ?? []) markers.set(marker.id, marker.label);
+      const marker = actor.getFlag(MODULE_ID, MARKERS_FLAG)?.find(m => m.id === id);
+      if (marker) return marker.label;
     }
-    return markers;
+    return id;
+  }
+
+  /** The markers the creatures with a token on the scene need, with who uses them. */
+  static needed(scene = canvas.scene) {
+    const actors = new Map();
+    for (const token of scene?.tokens ?? []) {
+      if (token.actor) actors.set(token.actorId, token.actor);
+    }
+    return MarkerUsage.collect([...actors.values()].map(actor => ({
+      name: actor.name,
+      markers: actor.getFlag(MODULE_ID, MARKERS_FLAG) ?? [],
+      features: actor.items.map(item => ({ name: item.name, blocks: item.flags?.[MODULE_ID]?.blocks ?? [] }))
+    })));
   }
 }

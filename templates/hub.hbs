@@ -8,10 +8,18 @@
     <legend>{{localize "ADVERSARY_FORGE.Hub.markers"}}</legend>
     <p class="hint">{{localize "ADVERSARY_FORGE.Hub.markersHint"}}</p>
     {{#each markers}}
-    <div class="adversary-forge-row">
-      <span>{{label}}</span>
-      <small>{{#if placed}}{{localize "ADVERSARY_FORGE.Hub.placed"}}{{else}}{{localize "ADVERSARY_FORGE.Hub.notPlaced"}}{{/if}}</small>
-      <button type="button" data-action="place" data-marker="{{id}}" {{#unless ../hasScene}}disabled{{/unless}}><i class="fa-solid fa-location-dot"></i> {{localize "ADVERSARY_FORGE.Hub.place"}}</button>
+    <div class="adversary-forge-marker">
+      <div class="adversary-forge-row">
+        <span><strong>{{label}}</strong></span>
+        <small>{{#if placed}}{{localize "ADVERSARY_FORGE.Hub.placed"}}{{else}}{{localize "ADVERSARY_FORGE.Hub.notPlaced"}}{{/if}}</small>
+        <button type="button" data-action="place" data-marker="{{id}}"><i class="fa-solid fa-location-dot"></i> {{localize "ADVERSARY_FORGE.Hub.place"}}</button>
+      </div>
+      <p class="hint">{{hint}}</p>
+      <ul>
+        {{#each users}}
+        <li>{{creature}}: {{feature}}{{#if note}} ({{note}}){{/if}}</li>
+        {{/each}}
+      </ul>
     </div>
     {{else}}
     <p class="hint">{{localize "ADVERSARY_FORGE.Hub.noMarkers"}}</p>

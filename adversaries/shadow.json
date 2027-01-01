@@ -73,7 +73,8 @@
         {
           "type": "pull",
           "on": "spotlight",
-          "marker": "mist",
+          "marker": "dragTarget",
+          "note": "Nebelrand",
           "distance": "veryClose",
           "damage": "1d6+2",
           "damageType": "physical"
@@ -102,7 +103,8 @@
         {
           "type": "near",
           "on": "use",
-          "marker": "well",
+          "marker": "water",
+          "note": "Brunnen",
           "range": "veryClose"
         },
         {

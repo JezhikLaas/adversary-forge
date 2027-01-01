@@ -18,14 +18,14 @@ export const BLOCKS = Object.freeze({
   hold: { on: ["attack"], mode: "auto", params: { status: oneOf("restrained") } },
   pull: {
     on: ["spotlight"], mode: "button",
-    params: { marker: text, distance: oneOf(...RANGES), damage: v => Dice.parse(v) !== null, damageType: oneOf("physical", "magical") }
+    params: { marker: text, note: optional(text), distance: oneOf(...RANGES), damage: v => Dice.parse(v) !== null, damageType: oneOf("physical", "magical") }
   },
   countdown: { on: ["use"], mode: "auto", params: { name: text, change: integer } },
   modifier: { on: ["use"], mode: "auto", params: { key: oneOf("difficulty"), value: Number.isInteger, until: UNTIL } },
   condition: { on: ["use"], mode: "auto", params: { status: oneOf("vulnerable", "restrained", "hidden"), until: UNTIL } },
   teleport: { on: ["use"], mode: "button", params: { range: oneOf(...RANGES) } },
   surcharge: { on: ["use"], mode: "auto", params: { resource: oneOf("fear"), value: positive, whenStatus: text } },
-  near: { on: ["use"], mode: "auto", params: { marker: text, range: oneOf(...RANGES) } },
+  near: { on: ["use"], mode: "auto", params: { marker: text, note: optional(text), range: oneOf(...RANGES) } },
   reaction: {
     on: ["use"], mode: "button",
     params: { trait: oneOf(...TRAITS), difficulty: positive, range: oneOf(...RANGES), stress: positive, once: optional(v => typeof v === "boolean") }
