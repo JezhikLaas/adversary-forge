@@ -43,10 +43,19 @@ behaviour, so a short test in Foundry is still needed after an update.
 - Blocks run on the GM's client: feature actions and the standard attack via `daggerheart.preUseAction` /
   `postUseAction`, spotlight via `updateCombat` and the system's spotlight tracker.
 
+## Delivery and release
+- New or changed creatures need no deployment: `npm run build`, then the maintainer imports a file from `dist/` in the
+  world (hammer button). Re-import after a rebuild replaces the actor; tokens on a map may need to be placed again.
+- Module code (`module.json`, `scripts/`, `templates/`, `styles/`, `lang/`, `assets/`) has to reach the live server:
+  copy it and reload Foundry, or release it. Say which files changed.
+- Releases: tag `v*` on branch `master`; the workflow checks tests and `hosting.json`. The maintainer commits, pushes
+  and tags.
+
 ## Status
-0.1.0: unit tests pass; **not yet tried in a real Foundry world**. To check there: import, attack with hit on a
-targeted token, drag card, reaction roll on a player client, teleport and marker click, countdown change,
-difficulty effect, spotlight in and out of combat.
+0.1.0, unit tests pass. Confirmed in a real world (2027-01-01, Daggerheart 2.15.0): import, healing with countdown
+(Gieriger Schluck), hold and drag. Not yet confirmed: reaction roll on a player client, teleport, vulnerable from
+light and its expiry, Fear surcharge, distance warning, difficulty returning, the marker window after the rework.
+Foundry collections are not arrays (no `flatMap`): test fakes must behave like them.
 
 ## Known limits
 - `pcTurnEnd` ends when the spotlight leaves a character, also if the effect began during that turn.
