@@ -13,7 +13,7 @@ const t = (key, data) => game.i18n.format(`ADVERSARY_FORGE.${key}`, data ?? {});
 export class BlockRunner {
   /** Blocks of all features for a trigger, with their feature. */
   static #blocks(actor, on) {
-    return actor.items.flatMap(item =>
+    return Array.from(actor.items).flatMap(item =>
       Blocks.select(item.flags?.[MODULE_ID]?.blocks, on).map(block => ({ item, block })));
   }
 
