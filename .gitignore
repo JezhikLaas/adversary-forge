@@ -5,3 +5,9 @@ node_modules/
 .cache/
 dist/
 .DS_Store
+
+# Creatures stay private (spoilers for players); the shadow is the public example and test fixture.
+/adversaries/*
+!/adversaries/shadow.json
+/environments/*
+!/environments/.gitkeep

@@ -7,7 +7,9 @@ dependencies, ApplicationV2 + DialogV2, i18n en+de under `ADVERSARY_FORGE.*`, cl
 theme colours only from `styles/domla.css`, code and comments in English, discussion in German.
 
 ## Publishing
-- The repository is public: creature files are visible to everyone.
+- The repository is public. Creature files are ignored by git so players cannot read them; only `adversaries/shadow.json`
+  is tracked, as example and test fixture. Never force-add others or put their content into tracked files or commit
+  messages. Git does not back them up.
 - `hosting.json` (de/en) feeds the module page and is attached to each release. Announcements only for new modules and
   major versions; never change an announcement id. Checked by `.github/hosting-check.jq`.
 

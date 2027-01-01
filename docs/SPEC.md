@@ -18,7 +18,7 @@ potentialAdversaries [{label, keys}], features`. `keys` are adversaries of the l
 In `text`, `**bold**` and `` `code` `` become bold.
 
 **Action:** `key, type (attack|damage|healing|effect), name, cost {fear|stress: n}, target (self|any|friendly|hostile),
-range, damage "2d8+3", damageType (physical|magical), heal {hitPoints, stress}, attackBonus,
+range, damage "2d8+3", damageType (physical|magical), heal {hitPoints, stress, fear}, attackBonus,
 save {trait, difficulty, damageMod} (attack only), effects [effect keys]`.
 **Effect:** `key, name, statuses, description`.
 
