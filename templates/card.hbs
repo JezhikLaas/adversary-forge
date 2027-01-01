@@ -1,0 +1,12 @@
+<div class="adversary-forge-card">
+  <h4>{{title}}</h4>
+  {{#if text}}<p>{{text}}</p>{{/if}}
+  {{#each rows}}
+  <div class="adversary-forge-row">
+    {{#if label}}<span>{{label}}</span>{{/if}}
+    {{#each buttons}}
+    <button type="button" data-adversary-forge="{{action}}" data-payload="{{data}}">{{label}}</button>
+    {{/each}}
+  </div>
+  {{/each}}
+</div>

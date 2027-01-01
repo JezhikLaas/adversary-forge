@@ -1,0 +1,175 @@
+{
+  "key": "shadow",
+  "name": "Schatten",
+  "tier": 2,
+  "type": "skulk",
+  "difficulty": 14,
+  "thresholds": [
+    9,
+    17
+  ],
+  "hp": 5,
+  "stress": 3,
+  "description": "Von hinten wie frierende, nackte Elfen – von vorn puppenhaft glatt, geschlechtslos und mit einem viel zu breiten Mund voller Porzellanzähne.",
+  "experiences": [
+    {
+      "name": "Lautlose Bewegung",
+      "value": 2
+    },
+    {
+      "name": "Stimmen nachahmen",
+      "value": 2
+    }
+  ],
+  "attack": {
+    "name": "Kieferbiss",
+    "bonus": 2,
+    "range": "melee",
+    "damage": "2d8+3",
+    "damageType": "physical"
+  },
+  "features": [
+    {
+      "name": "Trügerischer Rücken",
+      "form": "passive",
+      "text": "Zu Kampfbeginn wirken sie täuschend verletzlich. Beim ersten direkten Blick in das gezahnte Gesicht eines Schattens legt jeder betroffene SC in Sehr naher oder Naher Reichweite einen Instinkt-Reaktionswurf (SG 14) ab oder markiert 1 Stress.",
+      "actions": [
+        {
+          "key": "look",
+          "type": "effect",
+          "name": "Blick ins Gesicht"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "remind",
+          "on": "combatStart",
+          "text": "Trügerischer Rücken: beim ersten Blick ins Gesicht die Fähigkeit benutzen."
+        },
+        {
+          "type": "reaction",
+          "on": "use",
+          "trait": "instinct",
+          "difficulty": 14,
+          "range": "close",
+          "stress": 1,
+          "once": true
+        }
+      ],
+      "manual": [
+        "wann der erste direkte Blick fällt"
+      ]
+    },
+    {
+      "name": "Beiß-Klammer",
+      "form": "passive",
+      "text": "Trifft Kieferbiss, verbeißt sich der Schatten im Ziel (Festgehalten). Bis sich das Opfer oder ein Verbündeter im Nahkampf mit einem Stärke-Aktionswurf (SG 14) befreit, zerrt der Schatten sein Opfer zu Beginn seines nächsten Spotlights um eine Reichweitenstufe Richtung Nebelrand und verursacht `1d6+2` phy Schaden (Rüstung zählt).",
+      "blocks": [
+        {
+          "type": "hold",
+          "on": "attack",
+          "status": "restrained"
+        },
+        {
+          "type": "pull",
+          "on": "spotlight",
+          "marker": "mist",
+          "distance": "veryClose",
+          "damage": "1d6+2",
+          "damageType": "physical"
+        }
+      ],
+      "manual": [
+        "Stärkewurf zum Befreien (SG 14), danach Griff per Knopf lösen"
+      ]
+    },
+    {
+      "name": "Gieriger Schluck",
+      "form": "action",
+      "text": "Befindet sich der Schatten in Sehr naher Reichweite zum Brunnen, wirft er sich an den Steinrand und trinkt: Er heilt 2 TP, baut 1 Stress ab und dreht den Portal-Countdown um 1 herunter (ausgeschlagene Zähne klacken hörbar wieder fest). **Blöße:** Bis zu seinem nächsten Spotlight sinkt seine Schwierigkeit auf `12`, weil er den Rücken ungeschützt zum Kampf dreht.",
+      "actions": [
+        {
+          "key": "drink",
+          "type": "healing",
+          "target": "self",
+          "heal": {
+            "hitPoints": 2,
+            "stress": 1
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "type": "near",
+          "on": "use",
+          "marker": "well",
+          "range": "veryClose"
+        },
+        {
+          "type": "countdown",
+          "on": "use",
+          "name": "Portal",
+          "change": -1
+        },
+        {
+          "type": "modifier",
+          "on": "use",
+          "key": "difficulty",
+          "value": 12,
+          "until": "spotlight"
+        }
+      ]
+    },
+    {
+      "name": "Nebelflackern",
+      "form": "action",
+      "text": "**1 Furcht:** Der Schatten zerfließt in kalten Dunst und erscheint sofort in Naher Reichweite wieder – bevorzugt im Rücken eines SC oder direkt am Brunnenrand. Solange er durch Licht oder Spiegelbild Verwundbar ist, kostet es 2 Furcht.",
+      "actions": [
+        {
+          "key": "flicker",
+          "type": "effect",
+          "cost": {
+            "fear": 1
+          }
+        }
+      ],
+      "blocks": [
+        {
+          "type": "surcharge",
+          "on": "use",
+          "resource": "fear",
+          "value": 1,
+          "whenStatus": "vulnerable"
+        },
+        {
+          "type": "teleport",
+          "on": "use",
+          "range": "close"
+        }
+      ]
+    },
+    {
+      "name": "Ehrliches Licht & Spiegelbild",
+      "form": "passive",
+      "text": "**Schwäche:** Trifft direktes, ehrliches Licht (Fackel, Lichtzauber) einen Schatten oder sieht er sein eigenes Spiegelbild im Wasser, ist er bis zum Ende des nächsten SC-Zugs Verwundbar (Angriffe gegen ihn erhalten Vorteil), und Nebelflackern kostet bis dahin 2 Furcht statt 1.",
+      "actions": [
+        {
+          "key": "expose",
+          "type": "effect",
+          "name": "Licht oder Spiegelbild"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "condition",
+          "on": "use",
+          "status": "vulnerable",
+          "until": "pcTurnEnd"
+        }
+      ],
+      "manual": [
+        "ob das Licht ehrlich ist oder er sein Spiegelbild sieht"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+.adversary-forge .adversary-forge-body { display: flex; flex-direction: column; gap: 0.5rem; }
+.adversary-forge fieldset { display: flex; flex-direction: column; gap: 0.4rem; }
+.adversary-forge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.25rem 0; }
+.adversary-forge-row > span { flex: 1; min-width: 0; }
+.adversary-forge-row > button { flex: 0 0 auto; width: auto; }
+.adversary-forge-card h4 { margin: 0 0 0.25rem; }

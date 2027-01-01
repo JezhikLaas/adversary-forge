@@ -1,0 +1,47 @@
+{
+  "ADVERSARY_FORGE": {
+    "Hub": {
+      "title": "Adversary Forge",
+      "import": "Paket importieren",
+      "importHint": "Wähle eine Datei aus dem Ordner packages.",
+      "markers": "Marker in dieser Szene",
+      "markersHint": "Jeden Marker einmal je Szene per Klick auf die Karte setzen.",
+      "noMarkers": "Kein importierter Akteur braucht einen Marker.",
+      "place": "Setzen",
+      "placed": "gesetzt",
+      "notPlaced": "fehlt"
+    },
+    "Import": {
+      "replaceTitle": "Akteur ersetzen",
+      "replace": "{count} Akteur(e) gibt es schon. Ersetzen?",
+      "done": "{count} Akteur(e) importiert.",
+      "failed": "Import fehlgeschlagen: {reason}",
+      "version": "Das Paket wurde für Daggerheart {built} gebaut, hier läuft {running}. Bitte mit „npm run update“ neu bauen."
+    },
+    "Card": {
+      "pickTarget": "Ziel wählen",
+      "release": "Griff lösen",
+      "noTarget": "Es war kein Ziel markiert",
+      "holdTargets": "Markierte Ziele festhalten",
+      "pull": "Zerren ({damage})",
+      "reaction": "{trait}-Reaktionswurf (SG {difficulty})",
+      "requestRoll": "Wurf anfordern",
+      "markStress": "{value} Stress markieren",
+      "success": "Reaktionswurf geschafft ({total}).",
+      "failure": "Reaktionswurf misslungen ({total}), Stress markiert."
+    },
+    "Notify": {
+      "notEnoughFear": "Das kostet jetzt {value} Furcht.",
+      "markerMissing": "Marker „{marker}“ ist in dieser Szene nicht gesetzt.",
+      "tooFar": "Zu weit entfernt von: {marker}.",
+      "countdownMissing": "Kein Countdown mit „{name}“ im Namen.",
+      "noCharacters": "Kein SC in Reichweite, der es noch nicht gesehen hat.",
+      "wrongScene": "Wechsle zuerst in die Szene des Tokens.",
+      "pickTarget": "Ziel anklicken. Rechtsklick oder Escape bricht ab.",
+      "pickMarker": "Zum Setzen auf die Karte klicken.",
+      "outOfRange": "Das liegt außerhalb der Reichweite der Fähigkeit.",
+      "targetFirst": "Markiere zuerst die festgehaltenen Ziele.",
+      "notHeld": "Dieses Token wird nicht mehr festgehalten."
+    }
+  }
+}

@@ -1,0 +1,20 @@
+<div class="adversary-forge-body">
+  <fieldset>
+    <legend>{{localize "ADVERSARY_FORGE.Hub.import"}}</legend>
+    <p class="hint">{{localize "ADVERSARY_FORGE.Hub.importHint"}}</p>
+    <input type="file" accept=".json,application/json" data-package>
+  </fieldset>
+  <fieldset>
+    <legend>{{localize "ADVERSARY_FORGE.Hub.markers"}}</legend>
+    <p class="hint">{{localize "ADVERSARY_FORGE.Hub.markersHint"}}</p>
+    {{#each markers}}
+    <div class="adversary-forge-row">
+      <span>{{label}}</span>
+      <small>{{#if placed}}{{localize "ADVERSARY_FORGE.Hub.placed"}}{{else}}{{localize "ADVERSARY_FORGE.Hub.notPlaced"}}{{/if}}</small>
+      <button type="button" data-action="place" data-marker="{{id}}" {{#unless ../hasScene}}disabled{{/unless}}><i class="fa-solid fa-location-dot"></i> {{localize "ADVERSARY_FORGE.Hub.place"}}</button>
+    </div>
+    {{else}}
+    <p class="hint">{{localize "ADVERSARY_FORGE.Hub.noMarkers"}}</p>
+    {{/each}}
+  </fieldset>
+</div>

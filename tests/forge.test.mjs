@@ -1,0 +1,66 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { Dice } from "../scripts/logic/dice.mjs";
+import { Geometry } from "../scripts/logic/geometry.mjs";
+import { Blocks } from "../scripts/logic/blocks.mjs";
+import { ForgePackage } from "../scripts/logic/package.mjs";
+import { SpecCompiler } from "../forge/spec-compiler.mjs";
+import { Library } from "../forge/library.mjs";
+import { fileURLToPath } from "node:url";
+
+const read = async file => JSON.parse(await readFile(new URL(`../${file}`, import.meta.url), "utf8"));
+const shadow = { package: "library", markers: await read("markers.json"), adversaries: [await read("adversaries/shadow.json")] };
+
+test("damage formulas", () => {
+  assert.deepEqual(Dice.parse("2d8+3"), { count: 2, die: "d8", bonus: 3 });
+  assert.deepEqual(Dice.parse("d6"), { count: 1, die: "d6", bonus: null });
+  assert.equal(Dice.parse("2d7"), null);
+});
+
+test("a step stops at the target", () => {
+  assert.deepEqual(Geometry.stepToward({ x: 0, y: 0 }, { x: 10, y: 0 }, 4), { x: 4, y: 0 });
+  assert.deepEqual(Geometry.stepToward({ x: 0, y: 0 }, { x: 3, y: 0 }, 4), { x: 3, y: 0 });
+});
+
+test("blocks are validated", () => {
+  assert.deepEqual(Blocks.validate({ type: "countdown", on: "use", name: "Portal", change: -1 }), []);
+  assert.equal(Blocks.validate({ type: "countdown", on: "spotlight", name: "", change: 0, extra: 1 }).length, 4);
+  assert.equal(Blocks.validate({ type: "nope" }).length, 1);
+});
+
+test("the shadow compiles into a valid package with stable ids", () => {
+  const first = new SpecCompiler(shadow).compile();
+  assert.deepEqual(ForgePackage.validate(first.package), []);
+  assert.deepEqual(new SpecCompiler(shadow).compile().package, first.package);
+  const actor = first.package.actors[0];
+  assert.equal(actor.system.attack.damage.main.value.flatMultiplier, 2);
+  assert.equal(actor.items.length, 5);
+});
+
+test("a broken spec lists its problems", () => {
+  assert.throws(() => new SpecCompiler({ package: "x", adversaries: [{ key: "a", name: "A" }] }).compile(), /tier[\s\S]*difficulty/);
+});
+
+test("environments link adversaries of the same package", () => {
+  const spec = {
+    ...shadow,
+    environments: [{ key: "well", name: "Brunnen", tier: 2, type: "event", difficulty: 14,
+      potentialAdversaries: [{ label: "Nebel", keys: ["shadow"] }], features: [] }]
+  };
+  const [adversary, environment] = new SpecCompiler(spec).compile().package.actors;
+  assert.deepEqual(Object.values(environment.system.potentialAdversaries)[0].adversaries, [`Actor.${adversary._id}`]);
+});
+
+test("both languages have the same keys", async () => {
+  const keys = async lang => Object.entries(JSON.parse(await readFile(new URL(`../lang/${lang}.json`, import.meta.url))).ADVERSARY_FORGE)
+    .flatMap(([group, entries]) => Object.keys(entries).map(k => `${group}.${k}`)).sort();
+  assert.deepEqual(await keys("de"), await keys("en"));
+});
+
+test("the whole library compiles and splits into one file per actor plus all.json", async () => {
+  const { package: pack } = await Library.compile(fileURLToPath(new URL("..", import.meta.url)));
+  const files = Library.split(pack, "1.2.3");
+  assert.equal(files.size, pack.actors.length + 1);
+  assert.equal(files.get("all.json").system.version, "1.2.3");
+});

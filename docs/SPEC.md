@@ -1,0 +1,41 @@
+# Spec format
+
+One JSON file per creature: `adversaries/<key>.json` and `environments/<key>.json`. See `adversaries/shadow.json`.
+Named scene points the blocks use are listed once in `markers.json` (`[{ "id": "well", "label": "Brunnen" }]`).
+The files are independent of the system version; only `forge/` translates them into system data.
+
+**Adversary:** `key, name, tier (1-4), type, difficulty, thresholds [major, severe], hp, stress, description,
+motives, img, experiences [{name, value}], attack {name, bonus, range, damage, damageType}, features`.
+Types: bruiser, horde (needs `horde {hp, damage}`), leader, minion, ranged, skulk, social, solo, standard, support.
+
+**Environment:** `key, name, tier, type (exploration|social|traversal|event), difficulty, description, impulses,
+potentialAdversaries [{label, keys}], features`. `keys` are adversaries of the library.
+
+**Feature:** `name, form (passive|action|reaction), text, actions, effects, blocks, manual [string]`.
+In `text`, `**bold**` and `` `code` `` become bold.
+
+**Action:** `key, type (attack|damage|healing|effect), name, cost {fear|stress: n}, target (self|any|friendly|hostile),
+range, damage "2d8+3", damageType (physical|magical), heal {hitPoints, stress}, attackBonus,
+save {trait, difficulty, damageMod} (attack only), effects [effect keys]`.
+**Effect:** `key, name, statuses, description`.
+
+Ranges: melee, veryClose, close, far.
+
+## Blocks
+
+`{ "type": …, "on": …, "action": "<action key, optional>", …parameters }`
+
+| type | on | parameters | does |
+|---|---|---|---|
+| hold | attack | status `restrained` | holds the targets that were hit, card to release |
+| pull | spotlight | marker, distance, damage, damageType | button: drag self and held targets towards the marker, damage |
+| countdown | use | name, change | changes the countdown whose name contains `name` |
+| modifier | use | key `difficulty`, value, until | temporary override |
+| condition | use | status (vulnerable, restrained, hidden), until | condition on itself |
+| teleport | use | range | button, then click the destination |
+| surcharge | use | resource `fear`, value, whenStatus | extra cost while it has the status |
+| near | use | marker, range | warns if too far from the marker |
+| reaction | use | trait, difficulty, range, stress, once | card per character in range: request roll, mark Stress |
+| remind | spotlight, combatStart, attack | text | GM card |
+
+`until`: spotlight (its next spotlight), pcTurnEnd (spotlight leaves a character), manual.

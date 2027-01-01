@@ -1,0 +1,7 @@
+.idea/
+.vscode/
+node_modules/
+*.zip
+.cache/
+dist/
+.DS_Store

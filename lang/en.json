@@ -1,0 +1,47 @@
+{
+  "ADVERSARY_FORGE": {
+    "Hub": {
+      "title": "Adversary Forge",
+      "import": "Import package",
+      "importHint": "Choose a file from the packages folder.",
+      "markers": "Markers in this scene",
+      "markersHint": "Place each marker once per scene by clicking on the map.",
+      "noMarkers": "No imported actor needs a marker.",
+      "place": "Place",
+      "placed": "placed",
+      "notPlaced": "missing"
+    },
+    "Import": {
+      "replaceTitle": "Replace actor",
+      "replace": "{count} actor(s) already exist. Replace them?",
+      "done": "{count} actor(s) imported.",
+      "failed": "Import failed: {reason}",
+      "version": "The package was built for Daggerheart {built}, this world runs {running}. Rebuild it with \"npm run update\"."
+    },
+    "Card": {
+      "pickTarget": "Choose destination",
+      "release": "Release",
+      "noTarget": "Nothing was targeted",
+      "holdTargets": "Hold targeted tokens",
+      "pull": "Drag ({damage})",
+      "reaction": "{trait} reaction roll ({difficulty})",
+      "requestRoll": "Request roll",
+      "markStress": "Mark {value} Stress",
+      "success": "Reaction roll succeeded ({total}).",
+      "failure": "Reaction roll failed ({total}), Stress marked."
+    },
+    "Notify": {
+      "notEnoughFear": "This costs {value} Fear now.",
+      "markerMissing": "Marker \"{marker}\" is not placed in this scene.",
+      "tooFar": "Too far from: {marker}.",
+      "countdownMissing": "No countdown with \"{name}\" in its name.",
+      "noCharacters": "No character in range who has not seen it.",
+      "wrongScene": "View the scene of the token first.",
+      "pickTarget": "Click the destination. Right click or Escape cancels.",
+      "pickMarker": "Click the map to place the marker.",
+      "outOfRange": "That is beyond the range of the ability.",
+      "targetFirst": "Target the held tokens first.",
+      "notHeld": "This token is no longer held."
+    }
+  }
+}
