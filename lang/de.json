@@ -3,7 +3,7 @@
     "Hub": {
       "title": "Adversary Forge",
       "import": "Paket importieren",
-      "importHint": "Wähle eine Datei aus dem Ordner packages.",
+      "importHint": "Wähle eine Datei aus dem Ordner dist.",
       "markers": "Marker in dieser Szene",
       "markersHint": "Jeden Marker einmal je Szene per Klick auf die Karte setzen.",
       "noMarkers": "Kein importierter Akteur braucht einen Marker.",
