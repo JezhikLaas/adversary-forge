@@ -79,6 +79,7 @@ export class SpecCompiler {
       damageThresholds: { major: source.thresholds?.[0] ?? 0, severe: source.thresholds?.[1] ?? 0 },
       resources: { hitPoints: { value: 0, max: source.hp }, stress: { value: 0, max: source.stress } },
       description: SpecCompiler.html(source.description),
+      ...(source.notes ? { notes: SpecCompiler.html(source.notes) } : {}),
       motivesAndTactics: source.motives ?? "",
       experiences: Object.fromEntries((source.experiences ?? []).map(e =>
         [documentId(actor._id, "experience", e.name), { name: e.name, value: e.value }])),
@@ -117,6 +118,7 @@ export class SpecCompiler {
       type: source.type,
       difficulty: source.difficulty,
       description: SpecCompiler.html(source.description),
+      ...(source.notes ? { notes: SpecCompiler.html(source.notes) } : {}),
       impulses: source.impulses ?? "",
       potentialAdversaries: Object.fromEntries(groups)
     };

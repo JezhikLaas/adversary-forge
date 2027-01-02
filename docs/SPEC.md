@@ -8,15 +8,17 @@ block's `note`.
 The files are independent of the system version; only `forge/` translates them into system data.
 
 **Adversary:** `key, name, tier (1-4), type, difficulty, thresholds [major, severe], hp, stress, description,
-motives, img, experiences [{name, value}], attack {name, bonus, range, damage, damageType}, features`.
+motives, img, experiences [{name, value}], attack {name, bonus, range, damage, damageType}, notes, features`.
 `img` only counts on the first import; after that the image set in the world stays.
 Types: bruiser, horde (needs `horde {hp, damage}`), leader, minion, ranged, skulk, social, solo, standard, support.
 
 **Environment:** `key, name, tier, type (exploration|social|traversal|event), difficulty, description, impulses,
-potentialAdversaries [{label, keys}], features`. `keys` are adversaries of the library.
+potentialAdversaries [{label, keys}], notes, features`. `keys` are adversaries of the library.
+
+`notes` is for hints to the GM and fills the Notes tab of the sheet. A re-import replaces what was written there.
 
 **Feature:** `name, form (passive|action|reaction), text, actions, effects, blocks, manual [string]`.
-In `text`, `**bold**` and `` `code` `` become bold.
+In `text` and `notes`, `**bold**` and `` `code` `` become bold.
 
 **Action:** `key, type (attack|damage|healing|effect), name, cost {fear|stress: n}, target (self|any|friendly|hostile),
 range, damage "2d8+3", damageType (physical|magical), heal {hitPoints, stress, fear}, attackBonus,

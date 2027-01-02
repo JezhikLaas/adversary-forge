@@ -61,6 +61,14 @@ test("an attack with a reaction roll only rolls an attack if it has a bonus", ()
   assert.throws(() => compile({ type: "attack", save: { trait: "agility" } }), /difficulty/);
 });
 
+test("notes fill the notes of adversaries and environments", () => {
+  const environment = { key: "well", name: "Brunnen", tier: 2, type: "event", difficulty: 14, notes: "**Hint**" };
+  const spec = { ...shadow, adversaries: [{ ...shadow.adversaries[0], notes: "Hint" }], environments: [environment] };
+  const { actors } = new SpecCompiler(spec).compile().package;
+  assert.deepEqual(actors.map(a => a.system.notes), ["<p>Hint</p>", "<p><strong>Hint</strong></p>"]);
+  assert.equal("notes" in new SpecCompiler(shadow).compile().package.actors[0].system, false);
+});
+
 test("a broken spec lists its problems", () => {
   assert.throws(() => new SpecCompiler({ package: "x", adversaries: [{ key: "a", name: "A" }] }).compile(), /tier[\s\S]*difficulty/);
 });
