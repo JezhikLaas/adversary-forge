@@ -28,6 +28,19 @@ export class DaggerheartAdapter {
     return actor.takeDamage({ total, damageTypes: [type] });
   }
 
+  /**
+   * Keep the image and token a GM set up in the world when a rebuilt actor replaces the old one.
+   * @param {object} source New actor data.
+   * @param {object} old Source data of the actor it replaces.
+   */
+  static keepAppearance(source, old) {
+    const prototypeToken = { ...old.prototypeToken };
+    // A token name nobody changed follows a renamed creature.
+    if (prototypeToken.name === old.name) prototypeToken.name = source.name;
+    // The system takes the token size from the actor and resets it to medium if it is missing.
+    return { ...source, img: old.img, prototypeToken, system: { ...source.system, ...(old.system.size ? { size: old.system.size } : {}) } };
+  }
+
   static isPlayerCharacter(actor) {
     return actor?.type === "character";
   }

@@ -8,6 +8,7 @@ import { ForgePackage } from "../scripts/logic/package.mjs";
 import { SpecCompiler } from "../forge/spec-compiler.mjs";
 import { Library } from "../forge/library.mjs";
 import { MarkerUsage } from "../scripts/logic/marker-usage.mjs";
+import { DaggerheartAdapter } from "../scripts/integration/daggerheart-adapter.mjs";
 import { fileURLToPath } from "node:url";
 
 const read = async file => JSON.parse(await readFile(new URL(`../${file}`, import.meta.url), "utf8"));
@@ -64,6 +65,20 @@ test("the whole library compiles and splits into one file per actor plus all.jso
   const files = Library.split(pack, "1.2.3");
   assert.equal(files.size, pack.actors.length + 1);
   assert.equal(files.get("all.json").system.version, "1.2.3");
+});
+
+test("a replaced actor keeps its image, token and size", () => {
+  const source = { name: "Neu", img: "new.svg", system: { tier: 2 }, prototypeToken: { name: "Neu", disposition: -1 }, items: [1] };
+  const old = { name: "Alt", img: "mine.webp", system: { tier: 1, size: "large" },
+    prototypeToken: { name: "Alt", texture: { src: "token.webp" } }, items: [] };
+  assert.deepEqual(DaggerheartAdapter.keepAppearance(source, old), {
+    name: "Neu", img: "mine.webp", system: { tier: 2, size: "large" },
+    prototypeToken: { name: "Neu", texture: { src: "token.webp" } }, items: [1]
+  });
+  const named = { ...old, system: {}, prototypeToken: { name: "???" } };
+  const kept = DaggerheartAdapter.keepAppearance(source, named);
+  assert.equal(kept.prototypeToken.name, "???");
+  assert.equal("size" in kept.system, false);
 });
 
 test("a shared marker is listed once with every user", () => {

@@ -13,7 +13,7 @@
     },
     "Import": {
       "replaceTitle": "Akteur ersetzen",
-      "replace": "{count} Akteur(e) gibt es schon. Ersetzen?",
+      "replace": "{count} Akteur(e) gibt es schon. Ersetzen? Bild, Token und Tokengröße bleiben, andere Änderungen in Foundry gehen verloren.",
       "done": "{count} Akteur(e) importiert.",
       "failed": "Import fehlgeschlagen: {reason}",
       "version": "Das Paket wurde für Daggerheart {built} gebaut, hier läuft {running}. Bitte mit „npm run update“ neu bauen."

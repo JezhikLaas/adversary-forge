@@ -9,6 +9,7 @@ The files are independent of the system version; only `forge/` translates them i
 
 **Adversary:** `key, name, tier (1-4), type, difficulty, thresholds [major, severe], hp, stress, description,
 motives, img, experiences [{name, value}], attack {name, bonus, range, damage, damageType}, features`.
+`img` only counts on the first import; after that the image set in the world stays.
 Types: bruiser, horde (needs `horde {hp, damage}`), leader, minion, ranged, skulk, social, solo, standard, support.
 
 **Environment:** `key, name, tier, type (exploration|social|traversal|event), difficulty, description, impulses,

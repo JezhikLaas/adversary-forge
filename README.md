@@ -5,7 +5,7 @@ describe them once, keep them as files in this repository, build them for the cu
 import them with as much automation as possible.
 
 > **Status:** pre-release (0.1), not yet tested in a live world. Requires Foundry VTT v14 and
-> [Daggerheart by Foundryborne](https://github.com/Foundryborne/daggerheart) 2.15.0 or newer.
+> [Daggerheart by Foundryborne](https://github.com/Foundryborne/daggerheart) 2.15.1 or newer.
 
 ## Installation
 
@@ -30,7 +30,7 @@ This module has been developed with the help of Claude Code.
 - **Automation blocks** – holding and dragging a target, countdowns, temporary modifiers and conditions,
   teleporting, reaction rolls, Fear surcharges, distance checks and reminders.
 - **Scene markers** – reusable places on the map, such as a water spot, with a list of who needs them.
-- **Safe re-import** – rebuilt creatures replace the imported ones after asking.
+- **Safe re-import** – rebuilt creatures replace the imported ones after asking and keep their image and token.
 - **English and German** interface.
 
 ## From description to game
@@ -46,7 +46,8 @@ The module ships no ready-made creatures. To make your own, clone this repositor
 ## Getting started (GM)
 
 Open the **hammer button in the token controls** and choose `dist/all.json` or a single creature. The actors
-are created in the folder **Adversary Forge**. Replacing an actor discards changes made to it in Foundry.
+are created in the folder **Adversary Forge**. Replacing an actor keeps its image, prototype token
+and token size; other changes made to it in Foundry are lost.
 
 Then prepare the scene:
 

@@ -13,7 +13,7 @@
     },
     "Import": {
       "replaceTitle": "Replace actor",
-      "replace": "{count} actor(s) already exist. Replace them?",
+      "replace": "{count} actor(s) already exist. Replace them? Image, token and token size are kept, other changes made in Foundry are lost.",
       "done": "{count} actor(s) imported.",
       "failed": "Import failed: {reason}",
       "version": "The package was built for Daggerheart {built}, this world runs {running}. Rebuild it with \"npm run update\"."

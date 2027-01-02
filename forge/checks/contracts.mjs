@@ -24,6 +24,7 @@ export const CONTRACTS = [
   contract(ADAPTER, ACTOR, /async takeDamage\(args, \{ actionUuid = null/, "Actor#takeDamage"),
   contract(ADAPTER, ACTOR, /'total' in args \? args/, "takeDamage accepts {total, damageTypes}"),
   contract(ADAPTER, ACTOR, /async diceRoll\(config\)/, "Actor#diceRoll"),
+  contract(ADAPTER, ACTOR, /this\.system\.metadata\.usesSize && !data\.system\?\.size/, "token size in system.size"),
   contract(ADAPTER, SETTINGS, /variantRules: 'VariantRules'/, "setting VariantRules"),
   contract(ADAPTER, SETTINGS, /Fear: 'ResourcesFear'/, "setting ResourcesFear"),
   contract(ADAPTER, SETTINGS, /Countdowns: 'Countdowns'/, "setting Countdowns"),
