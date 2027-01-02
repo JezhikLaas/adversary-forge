@@ -1,5 +1,6 @@
-# Creates a GitHub release when a version tag is pushed (e.g. v0.2.0):
-# runs the tests, writes version + URLs into module.json, attaches module.json and module.zip.
+# Creates a GitHub release when a version tag is pushed (e.g. v2.15.1.1: Daggerheart version plus
+# our own counter): checks the tag against system.lock.json, runs the tests, writes version + URLs
+# into module.json, attaches module.json and module.zip.
 name: Release
 
 on:
@@ -19,6 +20,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      - name: Check the tag against system.lock.json
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          locked=$(jq -er .version system.lock.json)
+          counter=${TAG#"v$locked."}
+          if [ "$counter" = "$TAG" ] || ! [[ "$counter" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::Tag $TAG must be v$locked.<n> with n from 1 (system.lock.json has $locked)."
+            exit 1
+          fi
 
       - name: Unit tests
         run: npm test

@@ -40,6 +40,27 @@ test("the shadow compiles into a valid package with stable ids", () => {
   assert.equal(actor.items.length, 5);
 });
 
+test("an attack with a reaction roll only rolls an attack if it has a bonus", () => {
+  const compile = action => {
+    const creature = { ...shadow.adversaries[0], features: [{ name: "F", form: "action", actions: [{ key: "a", ...action }] }] };
+    const { actors } = new SpecCompiler({ ...shadow, adversaries: [creature] }).compile().package;
+    return Object.values(actors[0].items[0].system.actions)[0];
+  };
+  const save = { trait: "agility", difficulty: 14 };
+  const reaction = compile({ type: "attack", save, stress: 1 });
+  assert.deepEqual(reaction.roll, { type: null });
+  assert.deepEqual(reaction.save, { ...save, damageMod: "none" });
+  assert.equal(reaction.damage.main, null);
+  assert.equal(reaction.damage.resources.stress.value.custom.formula, "1");
+  const both = compile({ type: "attack", save, damage: "2d8+3", stress: 1 });
+  assert.equal(both.damage.main.value.flatMultiplier, 2);
+  assert.ok(both.damage.resources.stress);
+  assert.deepEqual(compile({ type: "attack", save, attackBonus: 2 }).roll, { type: "attack", bonus: 2 });
+  assert.deepEqual(compile({ type: "attack" }).roll, { type: "attack", bonus: 0 });
+  assert.throws(() => compile({ type: "effect", stress: 1 }), /only attack actions/);
+  assert.throws(() => compile({ type: "attack", save: { trait: "agility" } }), /difficulty/);
+});
+
 test("a broken spec lists its problems", () => {
   assert.throws(() => new SpecCompiler({ package: "x", adversaries: [{ key: "a", name: "A" }] }).compile(), /tier[\s\S]*difficulty/);
 });

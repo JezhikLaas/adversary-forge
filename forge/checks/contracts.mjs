@@ -6,6 +6,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const ADAPTER = "scripts/integration/daggerheart-adapter.mjs";
+const COMPILER = "forge/spec-compiler.mjs";
 const RUNNER = "scripts/runtime/block-runner.mjs";
 const BASE_ACTION = "module/data/action/baseAction.mjs";
 const ACTOR = "module/documents/actor.mjs";
@@ -33,7 +34,11 @@ export const CONTRACTS = [
   contract(ADAPTER, "module/data/settings/VariantRules.mjs", /rangeMeasurement[\s\S]*melee[\s\S]*veryClose[\s\S]*close[\s\S]*far/, "range distances"),
   contract(ADAPTER, "module/applications/ui/countdowns.mjs", /static async gmSetSetting\(data\)/, "DhCountdowns.gmSetSetting"),
   contract(ADAPTER, "module/applications/ui/countdowns.mjs", /countdown\.progress\.current/, "countdown progress"),
-  contract("scripts/runtime/spotlight-watch.mjs", "module/applications/ui/combatTracker.mjs", /turn: this\.viewed\.turn === toggleTurn \? null : toggleTurn/, "spotlight is the combat turn")
+  contract("scripts/runtime/spotlight-watch.mjs", "module/applications/ui/combatTracker.mjs", /turn: this\.viewed\.turn === toggleTurn \? null : toggleTurn/, "spotlight is the combat turn"),
+  contract(COMPILER, BASE_ACTION, /get hasRoll\(\) \{\s*return !!this\.roll\?\.type;/, "no attack roll without a roll type"),
+  contract(COMPILER, "module/data/fields/action/saveField.mjs", /!config\.hasRoll \|\| config\.evaluated\?\.isHit\(t\)/, "without an attack roll every target makes the reaction roll"),
+  contract(COMPILER, "module/data/fields/action/effectsField.mjs", /this\.hasSave && baseToken\.saveResult\?\.success === true/, "a successful reaction roll prevents the effects"),
+  contract(COMPILER, "module/config/actionConfig.mjs", /none: \{[^}]*mod: 0,\s*onSuccess: true/, "a successful reaction roll prevents the damage")
 ];
 
 export class Contracts {

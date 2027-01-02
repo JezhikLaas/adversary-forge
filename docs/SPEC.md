@@ -20,7 +20,11 @@ In `text`, `**bold**` and `` `code` `` become bold.
 
 **Action:** `key, type (attack|damage|healing|effect), name, cost {fear|stress: n}, target (self|any|friendly|hostile),
 range, damage "2d8+3", damageType (physical|magical), heal {hitPoints, stress, fear}, attackBonus,
-save {trait, difficulty, damageMod} (attack only), effects [effect keys]`.
+save {trait, difficulty, damageMod} (attack only), stress n (attack only, targets mark it), effects [effect keys]`.
+An attack with `save` and without `attackBonus` has no attack roll: every target makes the reaction roll. Applied to
+the targets, `damage` respects the result, but `stress` hits everyone, and an effect may skip failed targets that
+come after a successful one (system 2.15.1). With several targets, select the tokens that failed and apply to the
+selection in the chat card.
 **Effect:** `key, name, statuses, description`.
 
 Ranges: melee, veryClose, close, far.

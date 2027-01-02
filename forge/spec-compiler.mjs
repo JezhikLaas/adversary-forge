@@ -198,22 +198,33 @@ export class SpecCompiler {
         return { _id: documentId(featureId, "effect", key) };
       });
     }
-    if (source.type === "healing") {
-      action.damage = {
-        resources: Object.fromEntries(Object.entries(source.heal ?? {}).map(([key, amount]) => [key, {
-          applyTo: key,
-          value: { multiplier: "flat", dice: "d6", custom: { enabled: true, formula: String(amount) } }
-        }]))
-      };
-    }
+    if (source.type === "healing") action.damage = { resources: SpecCompiler.#resources(source.heal) };
     if (source.damage) action.damage = { main: this.#damage(where, source.damage, source.damageType) };
-    if (source.type === "attack") action.roll = { type: "attack", bonus: source.attackBonus ?? 0 };
+    if (source.stress !== undefined) {
+      this.#check(source.type === "attack", `${where}: only attack actions can make targets mark Stress`);
+      this.#check(Number.isInteger(source.stress) && source.stress > 0, `${where}: stress must be a positive number`);
+      action.damage = { main: null, ...action.damage, resources: SpecCompiler.#resources({ stress: source.stress }) };
+    }
+    if (source.type === "attack") {
+      // Without a roll type the system skips the attack roll and asks every target for the reaction roll.
+      const reactionOnly = source.save && source.attackBonus === undefined;
+      action.roll = reactionOnly ? { type: null } : { type: "attack", bonus: source.attackBonus ?? 0 };
+    }
     if (source.save) {
       this.#check(source.type === "attack", `${where}: only attack actions have a reaction roll; use the "reaction" block otherwise`);
       this.#check(TRAITS.includes(source.save.trait), `${where}: unknown trait "${source.save.trait}"`);
+      this.#check(Number.isInteger(source.save.difficulty), `${where}: the reaction roll needs a difficulty`);
       action.save = { trait: source.save.trait, difficulty: source.save.difficulty, damageMod: source.save.damageMod ?? "none" };
     }
     return action;
+  }
+
+  /** Fixed amounts of resources an action restores (healing) or marks (attack). */
+  static #resources(amounts) {
+    return Object.fromEntries(Object.entries(amounts ?? {}).map(([key, amount]) => [key, {
+      applyTo: key,
+      value: { multiplier: "flat", dice: "d6", custom: { enabled: true, formula: String(amount) } }
+    }]));
   }
 
   #damage(where, formula, type = "physical") {

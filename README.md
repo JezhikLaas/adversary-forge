@@ -99,7 +99,11 @@ Architecture and conventions are documented in [CLAUDE.md](CLAUDE.md).
 
 ### Releasing
 
-Publish a GitHub release by pushing a tag such as `v0.1.0`. The release workflow runs the tests, writes
+Versions have four parts, such as `2.15.1.1`: the first three are the Daggerheart version the module was checked
+against (`system.lock.json`), the fourth counts our releases for it and starts again at 1 after a system update.
+
+Publish a GitHub release by pushing a tag such as `v2.15.1.1`. The release workflow stops if the tag does not fit
+`system.lock.json`. Otherwise it runs the tests, writes
 version and URLs into `module.json` and attaches `module.json` and `module.zip` to the release. A release is
 only needed when the module itself changes, not for new creatures.
 

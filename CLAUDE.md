@@ -50,7 +50,9 @@ behaviour, so a short test in Foundry is still needed after an update.
   world (hammer button). Re-import after a rebuild replaces the actor; tokens on a map may need to be placed again.
 - Module code (`module.json`, `scripts/`, `templates/`, `styles/`, `lang/`, `assets/`) has to reach the live server:
   copy it and reload Foundry, or release it. Say which files changed.
-- Releases: tag `v*` on branch `master`; the workflow checks tests and `hosting.json`. The maintainer commits, pushes
+- Versions: `<Daggerheart version>.<n>`, e.g. tag `v2.15.1.1`. The first three parts equal `system.lock.json`, `n` counts
+  our releases for it from 1. Never use a hyphen (Foundry would sort `-10` before `-9`) or go back to lower numbers.
+- Releases: tag `v*` on branch `master`; the workflow checks the tag, the tests and `hosting.json`. The maintainer commits, pushes
   and tags.
 
 ## Status
