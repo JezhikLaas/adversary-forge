@@ -30,7 +30,8 @@ This module has been developed with the help of Claude Code.
 - **Automation blocks** – holding and dragging a target, countdowns, temporary modifiers and conditions,
   teleporting, reaction rolls, Fear surcharges, distance checks and reminders.
 - **Scene markers** – reusable places on the map, such as a water spot, with a list of who needs them.
-- **Safe re-import** – rebuilt creatures replace the imported ones after asking and keep their image and token.
+- **Safe re-import** – rebuilt creatures replace the imported ones after asking and keep their image and
+  token. Text you added in the world stays where the file has none.
 - **English and German** interface.
 
 ## From description to game

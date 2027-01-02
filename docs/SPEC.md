@@ -15,7 +15,11 @@ Types: bruiser, horde (needs `horde {hp, damage}`), leader, minion, ranged, skul
 **Environment:** `key, name, tier, type (exploration|social|traversal|event), difficulty, description, impulses,
 potentialAdversaries [{label, keys}], notes, features`. `keys` are adversaries of the library.
 
-`notes` is for hints to the GM and fills the Notes tab of the sheet. A re-import replaces what was written there.
+`notes` is for hints to the GM and fills the Notes tab of the sheet.
+
+A re-import never replaces filled content with empty content: if the description, notes, motives, impulses, experiences
+or potential adversaries are missing in the file, those in the world stay. If the file has them, the file wins. To
+remove such content, delete it in the world too.
 
 **Feature:** `name, form (passive|action|reaction), text, actions, effects, blocks, manual [string]`.
 In `text` and `notes`, `**bold**` and `` `code` `` become bold.

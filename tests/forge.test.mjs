@@ -100,14 +100,31 @@ test("a replaced actor keeps its image, token and size", () => {
   const source = { name: "Neu", img: "new.svg", system: { tier: 2 }, prototypeToken: { name: "Neu", disposition: -1 }, items: [1] };
   const old = { name: "Alt", img: "mine.webp", system: { tier: 1, size: "large" },
     prototypeToken: { name: "Alt", texture: { src: "token.webp" } }, items: [] };
-  assert.deepEqual(DaggerheartAdapter.keepAppearance(source, old), {
+  assert.deepEqual(DaggerheartAdapter.keepWorldData(source, old), {
     name: "Neu", img: "mine.webp", system: { tier: 2, size: "large" },
     prototypeToken: { name: "Neu", texture: { src: "token.webp" } }, items: [1]
   });
   const named = { ...old, system: {}, prototypeToken: { name: "???" } };
-  const kept = DaggerheartAdapter.keepAppearance(source, named);
+  const kept = DaggerheartAdapter.keepWorldData(source, named);
   assert.equal(kept.prototypeToken.name, "???");
   assert.equal("size" in kept.system, false);
+});
+
+test("an import never replaces filled content with empty content", () => {
+  const replace = (system, old) => DaggerheartAdapter.keepWorldData(
+    { name: "A", system, prototypeToken: {} }, { name: "A", system: old, prototypeToken: {} }).system;
+  const world = {
+    description: "<p>World</p>", notes: "<p>World</p>", motivesAndTactics: "World", impulses: "World",
+    experiences: { a: { name: "World", value: 2 } }, potentialAdversaries: { a: { label: "World", adversaries: [] } }
+  };
+  assert.deepEqual(replace({}, world), world);
+  assert.deepEqual(replace({ description: "", notes: "<p></p>", motivesAndTactics: " ", impulses: "", experiences: {}, potentialAdversaries: {} }, world), world);
+  const file = {
+    description: "<p>File</p>", notes: "<p>File</p>", motivesAndTactics: "File", impulses: "File",
+    experiences: { b: { name: "File", value: 3 } }, potentialAdversaries: { b: { label: "File", adversaries: [] } }
+  };
+  assert.deepEqual(replace(file, world), file);
+  assert.deepEqual(replace({ notes: "" }, { notes: "<p></p>", typeData: { type: "horde" } }), { notes: "" });
 });
 
 test("a shared marker is listed once with every user", () => {

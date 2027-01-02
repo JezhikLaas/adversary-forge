@@ -26,7 +26,7 @@ export class Importer {
       const old = game.actors.get(source._id);
       if (old && !replace) continue;
       const target = old?.folder?.id ?? folder.id;
-      const data = old ? DaggerheartAdapter.keepAppearance(source, old.toObject()) : source;
+      const data = old ? DaggerheartAdapter.keepWorldData(source, old.toObject()) : source;
       await old?.delete();
       created.push(await Actor.implementation.create({ ...data, folder: target }, { keepId: true, keepEmbeddedIds: true }));
     }

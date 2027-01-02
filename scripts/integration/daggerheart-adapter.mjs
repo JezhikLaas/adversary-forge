@@ -1,6 +1,14 @@
 /** Everything that knows the Daggerheart system (checked against 2.12.9) lives here. */
 const SYSTEM_ID = "daggerheart";
 
+/** Content a GM may add in the world; an import without it does not clear it. */
+const KEPT_IF_EMPTY = ["description", "notes", "motivesAndTactics", "impulses", "experiences", "potentialAdversaries"];
+
+/** Blank text, HTML without any content, or a collection without entries. */
+const isEmpty = value => typeof value === "string"
+  ? value.replace(/<\/?(?:p|br)\b[^>]*>|&nbsp;/g, "").trim() === ""
+  : Object.keys(value ?? {}).length === 0;
+
 export class DaggerheartAdapter {
   static get #settings() {
     return CONFIG.DH.SETTINGS.gameSettings;
@@ -29,16 +37,21 @@ export class DaggerheartAdapter {
   }
 
   /**
-   * Keep the image and token a GM set up in the world when a rebuilt actor replaces the old one.
+   * Keep what a GM set up in the world when a rebuilt actor replaces the old one: image, token and size
+   * always, content only where the new actor has none.
    * @param {object} source New actor data.
    * @param {object} old Source data of the actor it replaces.
    */
-  static keepAppearance(source, old) {
+  static keepWorldData(source, old) {
     const prototypeToken = { ...old.prototypeToken };
     // A token name nobody changed follows a renamed creature.
     if (prototypeToken.name === old.name) prototypeToken.name = source.name;
     // The system takes the token size from the actor and resets it to medium if it is missing.
-    return { ...source, img: old.img, prototypeToken, system: { ...source.system, ...(old.system.size ? { size: old.system.size } : {}) } };
+    const system = { ...source.system, ...(old.system.size ? { size: old.system.size } : {}) };
+    for (const field of KEPT_IF_EMPTY) {
+      if (isEmpty(system[field]) && !isEmpty(old.system[field])) system[field] = old.system[field];
+    }
+    return { ...source, img: old.img, prototypeToken, system };
   }
 
   static isPlayerCharacter(actor) {
